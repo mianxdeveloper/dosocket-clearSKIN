@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ClearSkin Aesthetics | Medically Guided Treatments</title>
+    
+    <!-- Google Fonts for Premium Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#0F1A20',
+                        secondary: '#E9E4DC',
+                        accent: '#C6A97A',
+                        support: '#B7C4C2',
+                        dark: '#1C1C1C',
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    borderRadius: {
+                        'clinical': '12px',
+                    },
+                    transitionTimingFunction: {
+                        'soft': 'cubic-bezier(0.4, 0, 0.2, 1)',
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 40px -10px rgba(0,0,0,0.05)',
+                        'soft-hover': '0 20px 40px -10px rgba(0,0,0,0.08)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Base Styles */
+        body {
+            background-color: #E9E4DC;
+            color: #1C1C1C;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Restrained Animation System */
+        .reveal-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 500ms cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .reveal-up.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Staggered delays for children */
+        .delay-100 { transition-delay: 100ms; }
+        .delay-200 { transition-delay: 200ms; }
+        .delay-300 { transition-delay: 300ms; }
+
+        /* Button hover scaling (0.98 to 1) */
+        .btn-scale {
+            transform: scale(0.98);
+            transition: all 350ms cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .btn-scale:hover {
+            transform: scale(1);
+        }
+
+        /* Carousel fades */
+        .carousel-slide {
+            opacity: 0;
+            transition: opacity 400ms ease-in-out;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            pointer-events: none;
+        }
+        .carousel-slide.active {
+            opacity: 1;
+            position: relative;
+            pointer-events: auto;
+        }
+    </style>
+</head>
+<body class="font-sans text-dark overflow-x-hidden">
+
+    <!-- NAVIGATION -->
+    <nav class="absolute w-full z-50 top-0 py-6">
+        <div class="max-w-[1200px] mx-auto px-6 flex justify-between items-center">
+            <div class="text-white font-serif text-2xl tracking-wide font-medium">
+                ClearSkin.
+            </div>
+            <div class="hidden md:flex space-x-8 text-white/80 text-sm font-medium tracking-wide">
+                <a href="#about" class="hover:text-accent transition-colors duration-300">About</a>
+                <a href="#services" class="hover:text-accent transition-colors duration-300">Services</a>
+                <a href="#why-us" class="hover:text-accent transition-colors duration-300">Why Us</a>
+            </div>
+            <a href="#contact" class="hidden md:inline-flex btn-scale bg-transparent border border-accent text-accent px-[28px] py-[10px] rounded-clinical text-sm font-medium hover:bg-accent/10">
+                Book Consultation
+            </a>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION (Primary 60%) -->
+    <section class="bg-primary min-h-screen flex items-center relative overflow-hidden pt-24">
+        <div class="max-w-[1200px] mx-auto w-full px-6 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center relative z-10">
+            
+            <!-- Left Content -->
+            <div class="text-white space-y-8 max-w-xl reveal-up active">
+                <h1 class="font-serif text-5xl md:text-6xl lg:text-7xl leading-[1.1] font-medium text-white">
+                    Transform Your Skin.<br>
+                    <span class="text-accent">Elevate Your Confidence.</span>
+                </h1>
+                <p class="text-white/80 text-lg md:text-xl font-light leading-relaxed reveal-up active delay-100">
+                    Medically guided treatments designed for natural, balanced, and confident results. Experience refined care in a serene clinical setting.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 pt-4 reveal-up active delay-200">
+                    <a href="#contact" class="btn-scale bg-accent text-dark px-[28px] py-[14px] rounded-clinical font-medium text-center hover:bg-[#b89b6c] shadow-[0_4px_14px_0_rgba(198,169,122,0.2)] hover:shadow-[0_6px_20px_rgba(198,169,122,0.3)]">
+                        Book an Appointment
+                    </a>
+                    <a href="#services" class="btn-scale bg-transparent border border-accent text-accent px-[28px] py-[14px] rounded-clinical font-medium text-center hover:bg-accent/5">
+                        Explore Treatments
+                    </a>
+                </div>
+            </div>
+
+            <!-- Right Image/Gradient Overlay -->
+            <div class="hidden lg:block h-full relative reveal-up active delay-300">
+                <div class="absolute inset-0 bg-gradient-to-r from-primary to-transparent z-10 w-1/3"></div>
+                <div class="absolute inset-0 bg-gradient-to-t from-primary via-transparent to-transparent z-10 h-full"></div>
+                <img src="https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?auto=format&fit=crop&q=80&w=800" 
+                     alt="Clinical Aesthetics" 
+                     class="w-full h-[600px] object-cover rounded-clinical opacity-80" />
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION (Secondary 30%) -->
+    <section id="about" class="bg-secondary py-[100px]">
+        <div class="max-w-[1200px] mx-auto px-6 grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+            <div class="order-2 md:order-1 reveal-up">
+                <img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&q=80&w=800" 
+                     alt="Professional Consultation" 
+                     class="w-full h-[500px] object-cover rounded-clinical shadow-soft" />
+            </div>
+            <div class="order-1 md:order-2 space-y-6 reveal-up delay-100">
+                <h2 class="font-serif text-4xl md:text-5xl text-dark">
+                    A New Era in Aesthetic Medicine
+                </h2>
+                <div class="w-16 h-[2px] bg-accent"></div>
+                <p class="text-dark/70 text-lg leading-relaxed font-light">
+                    ClearSkin Aesthetics represents the intersection of medical precision and refined artistry. We believe in enhancing your natural architecture, avoiding decorative beauty clichés in favor of modern clinical sophistication.
+                </p>
+                <p class="text-dark/70 text-lg leading-relaxed font-light">
+                    Every treatment is guided by a certified professional, ensuring safety, efficacy, and a personalized plan designed specifically for your skin's unique pathology.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES SECTION (Secondary 30%) -->
+    <section id="services" class="bg-secondary pb-[100px] pt-[50px]">
+        <div class="max-w-[1200px] mx-auto px-6">
+            <div class="text-center max-w-2xl mx-auto mb-16 reveal-up">
+                <h2 class="font-serif text-4xl text-dark mb-4">Targeted Procedures</h2>
+                <p class="text-dark/60">Comprehensive, results-driven treatments utilizing state-of-the-art medical technology.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Service 1 -->
+                <div class="bg-white p-10 rounded-clinical shadow-soft hover:shadow-soft-hover transition-all duration-300 transform hover:-translate-y-1 group reveal-up">
+                    <i data-lucide="activity" class="text-accent w-8 h-8 mb-6"></i>
+                    <h3 class="font-serif text-2xl text-dark mb-3 relative inline-block">
+                        Botox & Anti-Wrinkle
+                        <span class="absolute -bottom-1 left-0 w-0 h-[2px] bg-accent transition-all duration-300 group-hover:w-full"></span>
+                    </h3>
+                    <p class="text-dark/70 font-light mt-2">Preventative and restorative neuromodulator treatments to smooth expression lines and restore youthful vitality.</p>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="bg-white p-10 rounded-clinical shadow-soft hover:shadow-soft-hover transition-all duration-300 transform hover:-translate-y-1 group reveal-up delay-100">
+                    <i data-lucide="droplets" class="text-accent w-8 h-8 mb-6"></i>
+                    <h3 class="font-serif text-2xl text-dark mb-3 relative inline-block">
+                        Dermal Fillers
+                        <span class="absolute -bottom-1 left-0 w-0 h-[2px] bg-accent transition-all duration-300 group-hover:w-full"></span>
+                    </h3>
+                    <p class="text-dark/70 font-light mt-2">Strategic volume replacement to contour facial structure, enhance lips, and define the jawline naturally.</p>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="bg-white p-10 rounded-clinical shadow-soft hover:shadow-soft-hover transition-all duration-300 transform hover:-translate-y-1 group reveal-up">
+                    <i data-lucide="zap" class="text-accent w-8 h-8 mb-6"></i>
+                    <h3 class="font-serif text-2xl text-dark mb-3 relative inline-block">
+                        Laser Treatments
+                        <span class="absolute -bottom-1 left-0 w-0 h-[2px] bg-accent transition-all duration-300 group-hover:w-full"></span>
+                    </h3>
+                    <p class="text-dark/70 font-light mt-2">Advanced photorejuvenation to target pigmentation, vascular lesions, and stimulate deep collagen production.</p>
+                </div>
+
+                <!-- Service 4 -->
+                <div class="bg-white p-10 rounded-clinical shadow-soft hover:shadow-soft-hover transition-all duration-300 transform hover:-translate-y-1 group reveal-up delay-100">
+                    <i data-lucide="sparkles" class="text-accent w-8 h-8 mb-6"></i>
+                    <h3 class="font-serif text-2xl text-dark mb-3 relative inline-block">
+                        Acne & Scar Revision
+                        <span class="absolute -bottom-1 left-0 w-0 h-[2px] bg-accent transition-all duration-300 group-hover:w-full"></span>
+                    </h3>
+                    <p class="text-dark/70 font-light mt-2">Clinical-grade peels and microneedling protocols to resurface texture and restore a flawless complexion.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WHY CHOOSE US SECTION (Primary 60%) -->
+    <section id="why-us" class="bg-primary py-[100px]">
+        <div class="max-w-[1200px] mx-auto px-6">
+            <div class="text-center mb-16 reveal-up">
+                <h2 class="font-serif text-4xl text-white mb-4">The Clinical Standard</h2>
+                <div class="w-16 h-[2px] bg-accent mx-auto"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 text-center">
+                <div class="reveal-up delay-100">
+                    <div class="w-12 h-12 mx-auto border border-accent/30 rounded-full flex items-center justify-center mb-6">
+                        <i data-lucide="shield-check" class="text-accent w-5 h-5"></i>
+                    </div>
+                    <h3 class="text-white font-serif text-xl mb-3">Certified Medical Professionals</h3>
+                    <p class="text-support text-sm leading-relaxed font-light">Expert care delivered exclusively by licensed practitioners with extensive anatomical knowledge.</p>
+                </div>
+                <div class="reveal-up delay-200">
+                    <div class="w-12 h-12 mx-auto border border-accent/30 rounded-full flex items-center justify-center mb-6">
+                        <i data-lucide="microscope" class="text-accent w-5 h-5"></i>
+                    </div>
+                    <h3 class="text-white font-serif text-xl mb-3">Advanced Technology</h3>
+                    <p class="text-support text-sm leading-relaxed font-light">Utilizing strictly FDA-cleared devices and premium, evidence-based clinical formulations.</p>
+                </div>
+                <div class="reveal-up delay-300">
+                    <div class="w-12 h-12 mx-auto border border-accent/30 rounded-full flex items-center justify-center mb-6">
+                        <i data-lucide="file-signature" class="text-accent w-5 h-5"></i>
+                    </div>
+                    <h3 class="text-white font-serif text-xl mb-3">Personalized Treatment Plans</h3>
+                    <p class="text-support text-sm leading-relaxed font-light">No templates. Every protocol is bespoke, tailored to your individual anatomical needs.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS (Secondary 30%) -->
+    <section class="bg-secondary py-[100px] relative overflow-hidden">
+        <div class="max-w-[800px] mx-auto px-6 text-center reveal-up">
+            <h2 class="font-serif text-3xl text-dark mb-12">Patient Experiences</h2>
+            
+            <div id="testimonial-carousel" class="relative min-h-[200px]">
+                <!-- Slide 1 -->
+                <div class="carousel-slide active bg-white p-10 rounded-clinical shadow-soft border border-support/20">
+                    <div class="flex justify-center mb-6">
+                        <i data-lucide="star" class="text-accent w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="text-accent w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="text-accent w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="text-accent w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="text-accent w-4 h-4 fill-current"></i>
+                    </div>
+                    <p class="font-serif text-xl md:text-2xl text-dark/80 italic mb-6 leading-relaxed">
+                        "The expertise and restraint shown by the team is unparalleled. They don't just treat; they analyze and elevate. My results are incredibly natural."
+                    </p>
+                    <p class="font-sans text-sm font-semibold tracking-wide text-dark uppercase">— Sarah Jenkins</p>
+                </div>
+
+                <!-- Slide 2 -->
+                <div class="carousel-slide bg-white p-10 rounded-clinical shadow-soft border border-support/20">
+                    <div class="flex justify-center mb-6">
+                        <i data-lucide="star" class="text-accent w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="text-accent w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="text-accent w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="text-accent w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="text-accent w-4 h-4 fill-current"></i>
+                    </div>
+                    <p class="font-serif text-xl md:text-2xl text-dark/80 italic mb-6 leading-relaxed">
+                        "A masterclass in modern clinical aesthetics. The space is calming, and the medical precision gave me absolute confidence in my treatment plan."
+                    </p>
+                    <p class="font-sans text-sm font-semibold tracking-wide text-dark uppercase">— Elena Rossi</p>
+                </div>
+            </div>
+            
+            <!-- Indicators -->
+            <div class="flex justify-center space-x-2 mt-8" id="carousel-indicators">
+                <button class="w-2 h-2 rounded-full bg-accent transition-opacity duration-300 opacity-100"></button>
+                <button class="w-2 h-2 rounded-full bg-accent transition-opacity duration-300 opacity-30"></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- CALL TO ACTION (Primary 60%) -->
+    <section class="bg-primary py-[120px] relative">
+        <div class="absolute inset-0 opacity-5 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-accent via-transparent to-transparent"></div>
+        <div class="max-w-[800px] mx-auto px-6 text-center relative z-10 reveal-up">
+            <h2 class="font-serif text-4xl md:text-5xl text-white mb-6">Ready to Begin Your Transformation?</h2>
+            <p class="text-support text-lg font-light mb-10 max-w-2xl mx-auto">
+                Schedule a comprehensive consultation. Let our medical experts design a bespoke plan tailored to your aesthetic goals.
+            </p>
+            <a href="#contact" class="inline-block btn-scale bg-accent text-dark px-[32px] py-[16px] rounded-clinical font-medium text-center hover:bg-[#b89b6c] shadow-[0_4px_14px_0_rgba(198,169,122,0.2)]">
+                Request a Consultation
+            </a>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION (Secondary 30%) -->
+    <section id="contact" class="bg-secondary py-[100px]">
+        <div class="max-w-[1200px] mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-16">
+            <!-- Left Info -->
+            <div class="reveal-up">
+                <h2 class="font-serif text-4xl text-dark mb-8">Contact Our Clinic</h2>
+                <div class="space-y-8">
+                    <div class="flex items-start">
+                        <i data-lucide="map-pin" class="text-accent w-6 h-6 mt-1 mr-4 flex-shrink-0"></i>
+                        <div>
+                            <h4 class="font-medium text-dark mb-1">Clinic Address</h4>
+                            <p class="text-dark/70 font-light">1240 Clinical Parkway, Suite 300<br>Medical District, NY 10021</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start">
+                        <i data-lucide="phone" class="text-accent w-6 h-6 mt-1 mr-4 flex-shrink-0"></i>
+                        <div>
+                            <h4 class="font-medium text-dark mb-1">Direct Line</h4>
+                            <p class="text-dark/70 font-light">+1 (555) 284-9302</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start">
+                        <i data-lucide="mail" class="text-accent w-6 h-6 mt-1 mr-4 flex-shrink-0"></i>
+                        <div>
+                            <h4 class="font-medium text-dark mb-1">Email Inquiry</h4>
+                            <p class="text-dark/70 font-light">concierge@clearskinaesthetics.com</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Form/Map Area -->
+            <div class="bg-white p-8 rounded-clinical shadow-soft reveal-up delay-100">
+                <form class="space-y-5" onsubmit="event.preventDefault();">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <div>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-dark/60 mb-2">First Name</label>
+                            <input type="text" class="w-full bg-secondary/50 border border-support/30 rounded-clinical px-4 py-3 focus:outline-none focus:border-accent transition-colors text-dark" required>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-dark/60 mb-2">Last Name</label>
+                            <input type="text" class="w-full bg-secondary/50 border border-support/30 rounded-clinical px-4 py-3 focus:outline-none focus:border-accent transition-colors text-dark" required>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-dark/60 mb-2">Email Address</label>
+                        <input type="email" class="w-full bg-secondary/50 border border-support/30 rounded-clinical px-4 py-3 focus:outline-none focus:border-accent transition-colors text-dark" required>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-dark/60 mb-2">Area of Interest</label>
+                        <select class="w-full bg-secondary/50 border border-support/30 rounded-clinical px-4 py-3 focus:outline-none focus:border-accent transition-colors text-dark appearance-none">
+                            <option>Injectables & Fillers</option>
+                            <option>Laser Treatments</option>
+                            <option>Skin Rejuvenation</option>
+                            <option>General Consultation</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="w-full btn-scale bg-primary text-white px-6 py-4 rounded-clinical font-medium mt-4 hover:bg-[#15232b] transition-colors">
+                        Submit Request
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER (Primary 60%) -->
+    <footer class="bg-primary pt-16 pb-8 border-t border-support/10">
+        <div class="max-w-[1200px] mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12 border-b border-support/10 pb-12">
+                <div class="md:col-span-2">
+                    <div class="text-white font-serif text-2xl tracking-wide font-medium mb-4">
+                        ClearSkin.
+                    </div>
+                    <p class="text-support text-sm font-light max-w-sm">
+                        Medical precision. Natural enhancements. Refined results. Elevating the standard of clinical aesthetics.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="text-white font-medium mb-4">Quick Links</h4>
+                    <ul class="space-y-2 text-support/80 text-sm font-light">
+                        <li><a href="#about" class="hover:text-accent transition-colors">About the Clinic</a></li>
+                        <li><a href="#services" class="hover:text-accent transition-colors">Treatments</a></li>
+                        <li><a href="#why-us" class="hover:text-accent transition-colors">Our Standard</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-medium mb-4">Connect</h4>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-support hover:text-accent transition-colors">
+                            <i data-lucide="instagram" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#" class="text-support hover:text-accent transition-colors">
+                            <i data-lucide="facebook" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#" class="text-support hover:text-accent transition-colors">
+                            <i data-lucide="twitter" class="w-5 h-5"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="flex flex-col md:flex-row justify-between items-center text-support/50 text-xs font-light">
+                <p>&copy; 2026 ClearSkin Aesthetics. All rights reserved.</p>
+                <div class="space-x-4 mt-4 md:mt-0">
+                    <a href="#" class="hover:text-support transition-colors">Privacy Policy</a>
+                    <a href="#" class="hover:text-support transition-colors">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- INTERACTION SCRIPTS -->
+    <script>
+        // Initialize Icons
+        lucide.createIcons();
+
+        // Reveal Animations using Intersection Observer
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.15
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target); // Run once
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal-up').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Elegant Testimonial Carousel
+        const slides = document.querySelectorAll('.carousel-slide');
+        const indicators = document.querySelectorAll('#carousel-indicators button');
+        let currentSlide = 0;
+        let carouselInterval;
+
+        function showSlide(index) {
+            slides.forEach((slide, i) => {
+                slide.classList.remove('active');
+                indicators[i].classList.replace('opacity-100', 'opacity-30');
+            });
+            slides[index].classList.add('active');
+            indicators[index].classList.replace('opacity-30', 'opacity-100');
+            currentSlide = index;
+        }
+
+        function nextSlide() {
+            let next = (currentSlide + 1) % slides.length;
+            showSlide(next);
+        }
+
+        function startCarousel() {
+            carouselInterval = setInterval(nextSlide, 5000); // 5 seconds as requested
+        }
+
+        function pauseCarousel() {
+            clearInterval(carouselInterval);
+        }
+
+        // Setup Carousel Interactions
+        const carouselContainer = document.getElementById('testimonial-carousel');
+        if (carouselContainer && slides.length > 0) {
+            carouselContainer.addEventListener('mouseenter', pauseCarousel);
+            carouselContainer.addEventListener('mouseleave', startCarousel);
+            
+            indicators.forEach((indicator, i) => {
+                indicator.addEventListener('click', () => {
+                    pauseCarousel();
+                    showSlide(i);
+                    startCarousel();
+                });
+            });
+
+            startCarousel();
+        }
+    </script>
+</body>
+</html>
